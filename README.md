@@ -21,7 +21,7 @@ This server runs locally on a Mac, uses the PrusaSlicer you already have install
 
 ---
 
-## What it does
+## Tools
 
 | Tool | What it does |
 |---|---|
