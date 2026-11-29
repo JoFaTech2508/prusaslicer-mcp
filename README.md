@@ -40,9 +40,9 @@ Original Prusa MK3S, PETG, 0.20 mm layers:
 
 | Slice | Perimeters | Infill | Time | Filament |
 |---|---|---|---|---|
-| **Default** (preset) | 2 | 20% gyroid | 2h 44m | 39.9 g |
-| Option 1 | 4 | 20% gyroid | 2h 53m | 52.3 g |
-| Option 2 | 4 | 15% grid | 2h 33m | 51.2 g |
+| **Option 1** (default) | 2 | 20% gyroid | 2h 44m | 39.9 g |
+| Option 2 | 4 | 20% gyroid | 2h 53m | 52.3 g |
+| Option 3 | 4 | 15% grid | 2h 33m | 51.2 g |
 
 ---
 
