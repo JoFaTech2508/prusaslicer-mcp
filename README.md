@@ -23,12 +23,28 @@ This server runs locally on a Mac, uses the PrusaSlicer you already have install
 
 ## What it does
 
-- **read_presets:** shows the selected printer, print and filament presets, and key values from your own print preset.
-- **check_orientation:** reads an STL and ranks the six "which side down" choices by bed contact and overhang area, then lists overhang faces by height. These are geometric numbers, not a support decision.
-- **slice:** slices one model and returns print time, filament grams, layer count, the presets used and the effective settings.
-- **compare:** slices the same model once per variant and returns a table, for example base against 3 perimeters with 15% grid infill.
+| Tool | What it does |
+|---|---|
+| `read_presets` | Shows the selected printer, print and filament presets |
+| `check_orientation` | Ranks the six sides by bed contact and overhang |
+| `slice` | Slices one variant: time, filament, layers |
+| `compare` | Slices several variants and returns a table |
 
 All four tools are read-only. Slicing happens in a temp folder that is removed afterwards.
+
+---
+
+## Example
+
+Original Prusa MK3S, PETG, 0.20 mm layers:
+
+| Slice | Perimeters | Infill | Time | Filament |
+|---|---|---|---|---|
+| **Default** (preset) | 2 | 20% gyroid | 2h 44m | 39.9 g |
+| Option 1 | 3 | 20% gyroid | 2h 50m | 46.0 g |
+| Option 2 | 4 | 20% gyroid | 2h 53m | 52.3 g |
+| Option 3 | 2 | 15% grid | 2h 13m | 37.6 g |
+| Option 4 | 4 | 15% grid | 2h 33m | 51.2 g |
 
 ---
 
