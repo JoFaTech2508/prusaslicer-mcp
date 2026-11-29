@@ -1,0 +1,26 @@
+{
+  "name": "prusaslicer-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP server that slices with your own PrusaSlicer presets on macOS",
+  "type": "module",
+  "bin": {
+    "prusaslicer-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test \"dist/**/*.test.js\""
+  },
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
