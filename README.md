@@ -1,6 +1,6 @@
 <h1 align="center">PrusaSlicer MCP</h1>
 
-<p align="center">Ask Claude how to print a part and how long it takes, and get answers from real slices made with your own PrusaSlicer presets.</p>
+<p align="center">Ask your AI assistant how to print a part and how long it takes, and get answers from real slices made with your own PrusaSlicer presets.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/platform-macOS-lightgrey?style=flat-square" alt="macOS">
@@ -17,7 +17,7 @@
 
 Questions like "which side should go down?" or "how much longer with 4 perimeters instead of 3?" usually mean opening PrusaSlicer, changing a setting, slicing, writing the number down and changing it back. The existing PrusaSlicer MCP servers either slice in the cloud with generic profiles or only work on Windows.
 
-This server runs locally on a Mac, uses the PrusaSlicer you already have installed and the presets you have selected, and lets Claude slice several variants side by side. It never changes your PrusaSlicer settings and never writes next to your model.
+This server runs locally on a Mac, uses the PrusaSlicer you already have installed and the presets you have selected, and lets the assistant slice several variants side by side. It speaks the Model Context Protocol over stdio, so it works with any MCP client: Claude Code, Claude Desktop, Cursor, VS Code and others. It never changes your PrusaSlicer settings and never writes next to your model.
 
 ---
 
@@ -43,13 +43,26 @@ npm install
 npm run build
 ```
 
-Add it to Claude Code for all your projects:
+Then add it to your MCP client. In Claude Code, for all your projects:
 
 ```bash
 claude mcp add --scope user prusaslicer -- node "$PWD/dist/index.js"
 ```
 
-Start a new Claude Code session, check that `/mcp` lists `prusaslicer`, and ask something like "how long does part.stl take with 3 vs 4 perimeters?".
+Most other clients (Claude Desktop, Cursor, VS Code) take a JSON entry like this in their MCP config file. Use the absolute path to your clone:
+
+```json
+{
+  "mcpServers": {
+    "prusaslicer": {
+      "command": "node",
+      "args": ["/Users/me/prusaslicer-mcp/dist/index.js"]
+    }
+  }
+}
+```
+
+Restart the client and ask something like "how long does part.stl take with 3 vs 4 perimeters?".
 
 ---
 
