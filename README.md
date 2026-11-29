@@ -17,7 +17,7 @@
 
 Questions like "which side should go down?" or "how much longer with 4 perimeters instead of 3?" usually mean opening PrusaSlicer, changing a setting, slicing, writing the number down and changing it back. The existing PrusaSlicer MCP servers either slice in the cloud with generic profiles or only work on Windows.
 
-This server runs locally on a Mac, uses the PrusaSlicer you already have installed and the presets you have selected, and lets the assistant slice several variants side by side. It speaks the Model Context Protocol over stdio, so it works with any MCP client: Claude Code, Claude Desktop, Cursor, VS Code and others. It never changes your PrusaSlicer settings and never writes next to your model.
+This server runs locally on a Mac, uses the PrusaSlicer you already have installed and the presets you have selected, and lets the assistant slice several variants side by side. It speaks the Model Context Protocol over stdio, so it works with any MCP client. It never changes your PrusaSlicer settings and never writes next to your model.
 
 ---
 
@@ -43,13 +43,7 @@ npm install
 npm run build
 ```
 
-Then add it to your MCP client. In Claude Code, for all your projects:
-
-```bash
-claude mcp add --scope user prusaslicer -- node "$PWD/dist/index.js"
-```
-
-Most other clients (Claude Desktop, Cursor, VS Code) take a JSON entry like this in their MCP config file. Use the absolute path to your clone:
+Then add it to your MCP client. Every client needs the same two things: the command `node` and the absolute path to `dist/index.js` in your clone. Most clients read a JSON entry like this:
 
 ```json
 {
@@ -62,7 +56,14 @@ Most other clients (Claude Desktop, Cursor, VS Code) take a JSON entry like this
 }
 ```
 
-Restart the client and ask something like "how long does part.stl take with 3 vs 4 perimeters?".
+| Client | Where it goes |
+|---|---|
+| Claude Desktop | `claude_desktop_config.json`, under `mcpServers` |
+| Cursor | `~/.cursor/mcp.json`, under `mcpServers` |
+| VS Code | `.vscode/mcp.json`, under `servers`, with `"type": "stdio"` added |
+| Claude Code | `claude mcp add --scope user prusaslicer -- node "$PWD/dist/index.js"` |
+
+Restart the client and ask something like "how long does part.stl take with 3 vs 4 perimeters?". To try the tools without any client, run `npx @modelcontextprotocol/inspector node dist/index.js`.
 
 ---
 
