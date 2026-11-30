@@ -51,7 +51,7 @@ Original Prusa MK3S, PETG, 0.20 mm layers:
 You need macOS, Node.js 22 or newer, and PrusaSlicer installed in `/Applications` (either the plain app or the one inside "Original Prusa Drivers").
 
 ```bash
-git clone https://github.com/JoFaTech2508/prusaslicer-mcp.git
+git clone https://github.com/JoFaTech02/prusaslicer-mcp.git
 cd prusaslicer-mcp
 npm install
 npm run build
@@ -107,4 +107,4 @@ To run the tests against a real model, set `PRUSASLICER_TEST_MODEL` to an STL pa
 
 <p align="center">Built with TypeScript, the MCP TypeScript SDK and the PrusaSlicer CLI.</p>
 
-<p align="center">&copy; 2026 JoFaTech2508</p>
+<p align="center">&copy; 2026 JoFaTech02</p>
